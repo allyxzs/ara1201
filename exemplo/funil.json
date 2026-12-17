@@ -1,0 +1,22 @@
+{
+  "stages": [
+    {
+      "name": "Leads",
+      "count": 1000
+    },
+    {
+      "name": "Qualified",
+      "count": 620
+    },
+    {
+      "name": "Proposals",
+      "count": 380
+    },
+    {
+      "name": "Closed",
+      "count": 240
+    }
+  ],
+  "ticket": 850,
+  "cycleDays": 38
+}
