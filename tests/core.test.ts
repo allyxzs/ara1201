@@ -1,0 +1,10 @@
+import { test } from "node:test";
+import assert from "node:assert";
+import { DEMO, diagnose, graficoSvg } from "../src/core.ts";
+test("demo bottleneck and conversion", () => { const d = diagnose(DEMO);
+  assert.equal(d.overallConversionPct, 24); assert.equal(d.bottleneck.from, "Qualified");
+  assert.equal(d.closedRevenue, 204000); assert.ok(d.suggestions.includes("shorten-cycle")); });
+test("projection fixing bottleneck", () => { const d = diagnose(DEMO);
+  assert.ok(d.ifBottleneck75Pct.projectedClosed > 240); assert.ok(d.ifBottleneck75Pct.extraRevenue > 0); });
+test("validation", () => { assert.throws(() => diagnose({ stages: [{name:"A",count:1}], ticket: 1, cycleDays: 1 })); });
+test("grafico deterministic", () => { assert.equal(graficoSvg(), graficoSvg()); assert.ok(graficoSvg().includes("ARA 1201")); });
